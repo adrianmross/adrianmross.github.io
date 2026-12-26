@@ -8,7 +8,8 @@ import './global.css'
 import './styles/micro-interactions.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  // where the site is served: link previews shouldn't depend on the redirect from github.io
+  metadataBase: new URL('https://adrianmross.com'),
   title: {
     default: site.name,
     template: `%s | ${site.name}`,

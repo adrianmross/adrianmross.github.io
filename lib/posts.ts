@@ -13,6 +13,7 @@ export type Post = {
   summary: string
   publishedAt: string
   tag: string
+  image?: string
   draft: boolean
   body: string
 }
@@ -40,6 +41,7 @@ function readPostsFrom(directory: string, draft: boolean): Post[] {
         summary: String(data.summary),
         publishedAt: String(data.publishedAt),
         tag: String(data.tag ?? 'Note'),
+        image: data.image ? String(data.image) : undefined,
         draft,
         body: content,
       }

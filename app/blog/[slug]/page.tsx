@@ -3,7 +3,8 @@ import type { HTMLAttributes } from 'react'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { highlight } from 'sugar-high'
-import { getPost, getPosts } from '@/lib/posts'
+import { getBlogPostPath, getPost, getPosts } from '@/lib/posts'
+import { site } from '@/site'
 import { formatDate } from '../../components/posts'
 
 type PageProps = {
@@ -26,6 +27,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: post.title,
     description: post.summary,
+    openGraph: {
+      title: post.title,
+      description: post.summary,
+      url: `${getBlogPostPath(slug)}/`,
+      siteName: site.name,
+      type: 'article',
+      publishedTime: post.publishedAt,
+      images: [{ url: post.image ?? '/og.svg', width: 1200, height: 630, alt: post.title }],
+    },
+    twitter: { card: 'summary_large_image' },
   }
 }
 
